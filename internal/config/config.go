@@ -7,6 +7,7 @@ import (
 type Config struct {
 	Server   ServerConfig
 	Database DatabaseConfig
+	Log      LogConfig
 }
 
 type ServerConfig struct {
@@ -23,6 +24,10 @@ type DatabaseConfig struct {
 	SSLMode  string
 }
 
+type LogConfig struct {
+	Level string
+}
+
 func Load() (*Config, error) {
 	viper.SetConfigName("config")
 	viper.SetConfigType("yaml")
@@ -36,6 +41,7 @@ func Load() (*Config, error) {
 	viper.SetDefault("database.host", "localhost")
 	viper.SetDefault("database.port", "5432")
 	viper.SetDefault("database.sslmode", "disable")
+	viper.SetDefault("log.level", "info")
 
 	viper.BindEnv("server.port", "SERVER_PORT")
 	viper.BindEnv("server.host", "SERVER_HOST")
@@ -45,6 +51,7 @@ func Load() (*Config, error) {
 	viper.BindEnv("database.password", "DB_PASSWORD")
 	viper.BindEnv("database.dbname", "DB_NAME")
 	viper.BindEnv("database.sslmode", "DB_SSLMODE")
+	viper.BindEnv("log.level", "LOG_LEVEL")
 
 	if err := viper.ReadInConfig(); err != nil {
 		if _, ok := err.(viper.ConfigFileNotFoundError); !ok {
@@ -64,6 +71,9 @@ func Load() (*Config, error) {
 			Password: viper.GetString("database.password"),
 			DBName:   viper.GetString("database.dbname"),
 			SSLMode:  viper.GetString("database.sslmode"),
+		},
+		Log: LogConfig{
+			Level: viper.GetString("log.level"),
 		},
 	}
 

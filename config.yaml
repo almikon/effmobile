@@ -9,3 +9,6 @@ database:
   password: "postgres"
   dbname: "subscriptions"
   sslmode: "disable"
+
+log:
+  level: "info"

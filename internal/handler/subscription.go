@@ -1,6 +1,7 @@
 package handler
 
 import (
+	"errors"
 	"net/http"
 	"strconv"
 
@@ -48,7 +49,7 @@ func (h *SubscriptionHandler) Create(c *gin.Context) {
 	sub, err := h.service.Create(c.Request.Context(), &req)
 	if err != nil {
 		status := http.StatusInternalServerError
-		if err == service.ErrInvalidDateFormat || err == service.ErrInvalidUUID {
+		if errors.Is(err, service.ErrInvalidDateFormat) || errors.Is(err, service.ErrInvalidUUID) {
 			status = http.StatusBadRequest
 		}
 		c.JSON(status, model.ErrorResponse{
@@ -78,9 +79,9 @@ func (h *SubscriptionHandler) GetByID(c *gin.Context) {
 	sub, err := h.service.GetByID(c.Request.Context(), id)
 	if err != nil {
 		status := http.StatusInternalServerError
-		if err == service.ErrSubscriptionNotFound {
+		if errors.Is(err, service.ErrSubscriptionNotFound) {
 			status = http.StatusNotFound
-		} else if err == service.ErrInvalidUUID {
+		} else if errors.Is(err, service.ErrInvalidUUID) {
 			status = http.StatusBadRequest
 		}
 		c.JSON(status, model.ErrorResponse{
@@ -121,9 +122,9 @@ func (h *SubscriptionHandler) Update(c *gin.Context) {
 	sub, err := h.service.Update(c.Request.Context(), id, &req)
 	if err != nil {
 		status := http.StatusInternalServerError
-		if err == service.ErrSubscriptionNotFound {
+		if errors.Is(err, service.ErrSubscriptionNotFound) {
 			status = http.StatusNotFound
-		} else if err == service.ErrInvalidDateFormat || err == service.ErrInvalidUUID {
+		} else if errors.Is(err, service.ErrInvalidDateFormat) || errors.Is(err, service.ErrInvalidUUID) {
 			status = http.StatusBadRequest
 		}
 		c.JSON(status, model.ErrorResponse{
@@ -153,9 +154,9 @@ func (h *SubscriptionHandler) Delete(c *gin.Context) {
 	err := h.service.Delete(c.Request.Context(), id)
 	if err != nil {
 		status := http.StatusInternalServerError
-		if err == service.ErrSubscriptionNotFound {
+		if errors.Is(err, service.ErrSubscriptionNotFound) {
 			status = http.StatusNotFound
-		} else if err == service.ErrInvalidUUID {
+		} else if errors.Is(err, service.ErrInvalidUUID) {
 			status = http.StatusBadRequest
 		}
 		c.JSON(status, model.ErrorResponse{
@@ -264,7 +265,7 @@ func (h *SubscriptionHandler) GetTotalCost(c *gin.Context) {
 	resp, err := h.service.GetTotalCost(c.Request.Context(), &req)
 	if err != nil {
 		status := http.StatusInternalServerError
-		if err == service.ErrInvalidDateFormat || err == service.ErrInvalidUUID {
+		if errors.Is(err, service.ErrInvalidDateFormat) || errors.Is(err, service.ErrInvalidUUID) {
 			status = http.StatusBadRequest
 		}
 		c.JSON(status, model.ErrorResponse{
